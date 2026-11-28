@@ -12,7 +12,7 @@ Build on Windows (see the `windows-release` skill in the app repo), then:
 $v = "0.2.25"
 Copy-Item release\SushBot-$v-setup.exe release\SushBot-setup.exe
 gh release create "v$v" --repo sushant24-ai/sushbot-site --title "Sushbot $v" `
-  release\SushBot-setup.exe release\SushBot-$v-win-x64.zip
+  release\SushBot-setup.exe
 ```
 
 The download button uses `releases/latest/download/SushBot-setup.exe`, so keep
