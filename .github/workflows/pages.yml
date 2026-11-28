@@ -36,11 +36,18 @@ jobs:
 
       - uses: actions/configure-pages@v5
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Build the docs pages
+        run: node build-docs.mjs
+
       - name: Stage the site
         run: |
           mkdir _site
-          cp index.html CNAME .nojekyll _site/
-          cp -r assets _site/assets
+          cp index.html 404.html CNAME .nojekyll _site/
+          cp -r assets docs _site/
 
       - uses: actions/upload-pages-artifact@v3
         with:
