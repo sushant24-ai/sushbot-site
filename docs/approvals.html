@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Approvals — Sushbot docs</title>
-<meta name="description" content="Bots can read freely. When one wants to do something that changes things, it shows you first.">
+<meta name="description" content="Choose which actions a bot can take on its own and which ones it asks you to review.">
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/site.css">
 </head>
@@ -13,7 +13,7 @@
 <header class="nav"><div class="wrap">
   <a class="logo" href="../"><img src="../assets/icon.svg" alt="" width="28" height="28">sushbot</a>
   <nav class="links" aria-label="Main">
-    <a href="../#teammates">Features</a><a href="../docs/" aria-current="page">Docs</a><a href="../#faq">FAQ</a>
+    <a href="../#teammates">Demos</a><a href="../docs/" aria-current="page">Docs</a><a href="../#faq">FAQ</a>
     <a class="btn sm" href="../#download">Download</a>
   </nav>
 </div></header>
@@ -21,9 +21,10 @@
   <div class="docs">
     <div><button class="btn ghost sm menu-btn" aria-expanded="false" aria-controls="side">Docs menu</button>
     <aside class="side" id="side" aria-label="Docs"><h5>Start here</h5><a href="getting-started.html">Getting started</a><a href="connect-an-ai.html">Connect an AI</a><h5>Using bots well</h5><a href="tips.html">Tips for using bots</a><a href="bots-and-chats.html">Bots and chats</a><a href="approvals.html" aria-current="page">Approvals</a><a href="routines.html">Routines</a><a href="rooms.html">Rooms</a><a href="memory.html">Memory</a><a href="skills.html">Skills</a><h5>Your data and help</h5><a href="privacy-and-data.html">Privacy and your data</a><a href="backups.html">Backups and moving</a><a href="troubleshooting.html">Troubleshooting</a><a href="questions.html">Questions</a></aside></div>
-    <main class="doc" id="main"><h1>Approvals</h1><p class="lede">Bots can read freely. When one wants to do something that changes things, it shows you first.</p>
+    <main class="doc" id="main"><h1>Approvals</h1><p class="lede">Choose which actions a bot can take on its own and which ones it asks you to review.</p>
 <h2>What triggers an approval</h2>
-<p>Actions such as running a command, writing a file, or using an app on your computer show an approval card with the action and its details.</p>
+<p>New local chats start at <b>Full access</b>, which can run commands and edit files without a prompt. Select <b>Ask for approval</b> in the composer if you want to review these actions. Requests depend on the AI provider and the kind of action.</p>
+<p>Sends through connected apps also follow the bot’s sending policy. Choose <b>Ask every time</b> if you want to review each send. A card can show the recipient and message before you decide.</p>
 <h2>Your choices</h2>
 <ul>
 <li><b>Allow once</b>: this action, this time.</li>

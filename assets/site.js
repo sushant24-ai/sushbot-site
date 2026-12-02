@@ -8,6 +8,13 @@
     menu.setAttribute("aria-expanded", open ? "true" : "false");
   });
 
+  var demos = document.querySelectorAll(".demo video");
+  demos.forEach(function (video) {
+    video.addEventListener("play", function () {
+      demos.forEach(function (other) { if (video !== other) other.pause(); });
+    });
+  });
+
   var meta = document.getElementById("dl-meta");
   if (!meta) return;
   fetch("https://api.github.com/repos/sushant24-ai/sushbot-site/releases/latest", { headers: { Accept: "application/vnd.github+json" } })
@@ -15,7 +22,7 @@
     .then(function (rel) {
       if (!rel || !rel.assets) return;
       var exe = rel.assets.find(function (a) { return a.name === "SushBot-setup.exe"; });
-      if (exe && meta) meta.textContent = "Version " + String(rel.tag_name).replace(/^v/, "") + " · Windows 10 or later · " + Math.round(exe.size / 1048576) + " MB · free";
+      if (exe && meta) meta.textContent = "Version " + String(rel.tag_name).replace(/^v/, "") + " · Windows x64 · " + Math.round(exe.size / 1000000) + " MB";
     })
     .catch(function () {});
 })();

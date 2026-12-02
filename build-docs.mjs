@@ -29,21 +29,22 @@ const callout = (title, body, kind = "") => `<div class="callout ${kind}"><b>${t
 
 const CONTENT = {
   "getting-started": {
-    lede: "From download to your first finished task takes a few minutes. There's no account to create.",
+    lede: "Install Sushbot on Windows, connect an AI, and get a checklist back from your first bot.",
     body: `
-<h2>1. Install</h2>
-<p>Download the installer from the <a href="../#download">home page</a> and run it. Windows 10 or later is needed.</p>
-${callout("Windows says \"unknown publisher\"", "<p>The installer isn't code-signed yet. Choose <b>More info</b>, then <b>Run anyway</b>.</p>", "warn")}
-<h2>2. Open Sushbot</h2>
-<p>The app shows a short loading screen and then opens. The first time, a welcome screen introduces the app: choose <b>Get started</b> to go on.</p>
-<h2>3. Connect an AI</h2>
-<p>Bots need an AI to think with. Sushbot looks for one you're already signed in to on this computer. If it finds one it uses it. Otherwise you can sign in or add an API key. See <a href="connect-an-ai.html">Connect an AI</a>.</p>
-<h2>4. Talk to your first bot</h2>
-<p>A bot called the Chief of Staff is already there. Say hello, or ask it for something small to see how it works: summarise a document, plan your day, look something up.</p>
-<h2>5. Make a bot for a job</h2>
-<p>When you find yourself asking for the same kind of thing, make a bot for it. Give it a name and a short description of its job. Read <a href="tips.html">Tips for using bots</a> for what makes a good job description.</p>
-<h2>Where next</h2>
-<ul><li><a href="approvals.html">Approvals</a>: what a bot asks before it acts.</li><li><a href="routines.html">Routines</a>: have it run on a schedule.</li><li><a href="memory.html">Memory</a>: what it remembers about you.</li></ul>`,
+<h2 id="install">1. Install Sushbot</h2>
+<p>On a Windows 10 or later x64 PC, choose <a href="../#download">Download for Windows</a> and open <code>SushBot-setup.exe</code>. When setup finishes, open <b>Sushbot</b> from the Start menu.</p>
+${callout("If Windows shows an unknown publisher", "<p>The current installer is unsigned. Download it from the Sushbot site and compare its SHA-256 with <a href='https://github.com/sushant24-ai/sushbot-site/releases/latest/download/SHA256SUMS'>the release checksum</a>. In PowerShell, run <code>Get-FileHash -Algorithm SHA256</code> followed by the path to your downloaded file.</p>", "warn")}
+<h2 id="connect">2. Connect an AI</h2>
+<p>Open <b>Sush</b> in the sidebar and choose <b>Connect an AI</b> in the welcome chat. Pick a supported provider and follow its sign-in steps. If your provider uses a key, enter it in Sushbot’s provider settings. See <a href="connect-an-ai.html">Connect an AI</a> for the available approaches.</p>
+<figure class="doc-shot"><img src="../assets/demo/first-open.webp" width="1305" height="955" alt="The Sushbot desktop window with Sush selected in the sidebar" loading="lazy"><figcaption>Sush’s welcome conversation in a new workspace.</figcaption></figure>
+<h2 id="first-task">3. Send your first task</h2>
+<p>Type a request in the Sush conversation and press <b>Enter</b>. Try this one with sample notes:</p>
+<blockquote>Turn these launch notes into a checklist: QA by Wednesday, draft the announcement by Thursday, and pick a release owner.</blockquote>
+<p>Read the checklist in chat. Ask Sush to revise anything that is missing or unclear.</p>
+<figure class="doc-shot"><img src="../assets/demo/task.webp" width="1060" height="596" alt="Sush returns a three-step launch checklist and calls out the release owner decision" loading="lazy"><figcaption>A checklist returned in chat. This screenshot uses scripted demo data.</figcaption></figure>
+<h2 id="next">4. Choose what the bot can do</h2>
+<p>Review the bot’s permissions before giving it tools or asking it to change files. If you want to review tool calls as you go, choose <b>Ask for approval</b>. See <a href="approvals.html">Approvals</a> for how the modes work.</p>
+<p>For repeat work, use <b>+</b> in the sidebar to create a specialist. Give it a name and describe one job you want it to handle. See <a href="bots-and-chats.html">Bots and chats</a>.</p>`,
   },
   "connect-an-ai": {
     lede: "Sushbot doesn't include its own model. Bots use an AI you already have access to.",
@@ -91,10 +92,11 @@ ${callout("Check your own rules", "<p>Before you send work or client material to
 <p>Each bot can use its own model. See <a href="connect-an-ai.html">Connect an AI</a>.</p>`,
   },
   "approvals": {
-    lede: "Bots can read freely. When one wants to do something that changes things, it shows you first.",
+    lede: "Choose which actions a bot can take on its own and which ones it asks you to review.",
     body: `
 <h2>What triggers an approval</h2>
-<p>Actions such as running a command, writing a file, or using an app on your computer show an approval card with the action and its details.</p>
+<p>New local chats start at <b>Full access</b>, which can run commands and edit files without a prompt. Select <b>Ask for approval</b> in the composer if you want to review these actions. Requests depend on the AI provider and the kind of action.</p>
+<p>Sends through connected apps also follow the bot’s sending policy. Choose <b>Ask every time</b> if you want to review each send. A card can show the recipient and message before you decide.</p>
 <h2>Your choices</h2>
 <ul>
 <li><b>Allow once</b>: this action, this time.</li>
@@ -233,7 +235,7 @@ const shell = ({ title, desc, current, main, root }) => `<!doctype html>
 <header class="nav"><div class="wrap">
   <a class="logo" href="${root}"><img src="${root}assets/icon.svg" alt="" width="28" height="28">sushbot</a>
   <nav class="links" aria-label="Main">
-    <a href="${root}#teammates">Features</a><a href="${root}docs/" aria-current="page">Docs</a><a href="${root}#faq">FAQ</a>
+    <a href="${root}#teammates">Demos</a><a href="${root}docs/" aria-current="page">Docs</a><a href="${root}#faq">FAQ</a>
     <a class="btn sm" href="${root}#download">Download</a>
   </nav>
 </div></header>
