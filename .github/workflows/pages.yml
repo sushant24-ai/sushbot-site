@@ -52,13 +52,13 @@ jobs:
 
       - uses: actions/upload-pages-artifact@v5.0.0
         with:
-          name: __ARTIFACT__
+          name: github-pages-${{ github.run_attempt }}
           path: _site
 
       - name: Wait for the Pages artifact to appear
         env:
-          GH_TOKEN: __GITHUB_TOKEN__
-          PAGES_ARTIFACT: __ARTIFACT__
+          GH_TOKEN: ${{ github.token }}
+          PAGES_ARTIFACT: github-pages-${{ github.run_attempt }}
         run: |
           for attempt in {1..15}; do
             if artifact_id=$(gh api --method GET \
@@ -75,4 +75,4 @@ jobs:
       - id: deployment
         uses: actions/deploy-pages@v5.0.1
         with:
-          artifact_name: __ARTIFACT__
+          artifact_name: github-pages-${{ github.run_attempt }}
