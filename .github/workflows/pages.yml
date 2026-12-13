@@ -8,6 +8,7 @@ on:
   workflow_dispatch:
 
 permissions:
+  actions: read
   contents: read
   pages: write
   id-token: write
@@ -49,9 +50,29 @@ jobs:
           cp index.html 404.html CNAME .nojekyll _site/
           cp -r assets docs _site/
 
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5.0.0
         with:
+          name: __ARTIFACT__
           path: _site
 
+      - name: Wait for the Pages artifact to appear
+        env:
+          GH_TOKEN: __GITHUB_TOKEN__
+          PAGES_ARTIFACT: __ARTIFACT__
+        run: |
+          for attempt in {1..15}; do
+            if artifact_id=$(gh api --method GET \
+              "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" \
+              -f name="$PAGES_ARTIFACT" --jq '.artifacts[] | select(.expired == false) | .id') \
+              && [[ -n "$artifact_id" ]]; then
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "::error::GitHub has not listed the uploaded Pages artifact."
+          exit 1
+
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5.0.1
+        with:
+          artifact_name: __ARTIFACT__
