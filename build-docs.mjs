@@ -32,8 +32,18 @@ const CONTENT = {
     lede: "Install Sushbot on Windows, connect an AI, and get a checklist back from your first bot.",
     body: `
 <h2 id="install">1. Install Sushbot</h2>
-<p>On a Windows 10 or later x64 PC, choose <a href="../#download">Download for Windows</a> and open <code>SushBot-setup.exe</code>. When setup finishes, open <b>Sushbot</b> from the Start menu.</p>
-${callout("If Windows shows an unknown publisher", "<p>The current installer is unsigned. Download it from the Sushbot site and compare its SHA-256 with <a href='https://github.com/sushant24-ai/sushbot-site/releases/latest/download/SHA256SUMS'>the release checksum</a>. In PowerShell, run <code>Get-FileHash -Algorithm SHA256</code> followed by the path to your downloaded file.</p>", "warn")}
+<p>On a Windows 10 or later x64 PC, choose one of three ways to install:</p>
+<ul>
+<li><b>Microsoft Store (automatic updates):</b> Open <a href="https://apps.microsoft.com/detail/9PKVB3T4C195">SushBot on the Microsoft Store</a> and choose <b>Get</b>.</li>
+<li><b>Direct installer:</b> Choose <a href="../#download">Download for Windows</a> and open <code>SushBot-setup.exe</code>.</li>
+<li><b>winget:</b> Run either command in PowerShell or Command Prompt:</li>
+</ul>
+<pre><code>winget install --id 9PKVB3T4C195 --source msstore
+
+# Or from the winget package repository (if already indexed):
+winget install --id SushantSikare.Sushbot -e --source winget</code></pre>
+<p>When setup finishes, open <b>Sushbot</b> from the Start menu.</p>
+${callout("If Windows shows an unknown publisher", "<p>The direct installer is unsigned. You can install from the <a href='https://apps.microsoft.com/detail/9PKVB3T4C195'>Microsoft Store</a> instead, or compare the installer SHA-256 with <a href='https://github.com/sushant24-ai/sushbot-site/releases/latest/download/SHA256SUMS'>the release checksum</a>. In PowerShell, run <code>Get-FileHash -Algorithm SHA256</code> followed by the path to your downloaded file.</p>", "warn")}
 <h2 id="connect">2. Connect an AI</h2>
 <p>Open <b>Sush</b> in the sidebar and choose <b>Connect an AI</b> in the welcome chat. Pick a supported provider and follow its sign-in steps. If your provider uses a key, enter it in Sushbot’s provider settings. See <a href="connect-an-ai.html">Connect an AI</a> for the available approaches.</p>
 <figure class="doc-shot"><img src="../assets/demo/first-open.webp" width="1305" height="955" alt="The Sushbot desktop window with Sush selected in the sidebar" loading="lazy"><figcaption>Sush’s welcome conversation in a new workspace.</figcaption></figure>
@@ -199,7 +209,7 @@ ${callout("Keep the file private", "<p>A backup contains your conversations. Sto
 <h2>A routine didn't run</h2>
 <p>Routines run while the app is open. Check the routines list: a routine that failed repeatedly, or hit its weekly cap, pauses itself and says why.</p>
 <h2>Windows blocked the installer</h2>
-<p>Choose <b>More info</b>, then <b>Run anyway</b>. The installer isn't code-signed yet.</p>
+<p>The direct installer isn't code-signed yet. Choose <b>More info</b>, then <b>Run anyway</b>, or install from the <a href="https://apps.microsoft.com/detail/9PKVB3T4C195">Microsoft Store</a> to avoid that prompt and get automatic updates.</p>
 <h2>Finding the logs</h2>
 <p>In Settings, open the diagnostics section and choose <b>Open logs folder</b>. Logs stay on your computer.</p>
 <h2>Sharing a problem</h2>

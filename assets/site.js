@@ -15,6 +15,46 @@
     });
   });
 
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function (resolve, reject) {
+      try {
+        var area = document.createElement("textarea");
+        area.value = text;
+        area.setAttribute("readonly", "");
+        area.style.position = "fixed";
+        area.style.opacity = "0";
+        document.body.appendChild(area);
+        area.select();
+        var ok = document.execCommand("copy");
+        document.body.removeChild(area);
+        if (ok) resolve(); else reject(new Error("Copy failed"));
+      } catch (err) {
+        reject(err);
+      }
+    });
+  }
+
+  document.querySelectorAll(".copy-btn[data-copy]").forEach(function (btn) {
+    var label = btn.textContent;
+    var timer;
+    btn.addEventListener("click", function () {
+      var text = btn.getAttribute("data-copy");
+      if (!text) return;
+      copyText(text).then(function () {
+        btn.textContent = "Copied";
+        btn.classList.add("copied");
+        clearTimeout(timer);
+        timer = setTimeout(function () {
+          btn.textContent = label;
+          btn.classList.remove("copied");
+        }, 2000);
+      }).catch(function () {});
+    });
+  });
+
   var meta = document.getElementById("dl-meta");
   if (!meta) return;
   fetch("https://api.github.com/repos/sushant24-ai/sushbot-site/releases/latest", { headers: { Accept: "application/vnd.github+json" } })
