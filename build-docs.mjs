@@ -35,7 +35,7 @@ const CONTENT = {
 <h2 id="install">1. Install Sushbot</h2>
 <p>On a Windows 10 or later x64 PC, choose one of three ways to install:</p>
 <ul>
-<li><b>Microsoft Store (automatic updates):</b> Open <a href="https://apps.microsoft.com/detail/9PKVB3T4C195">SushBot on the Microsoft Store</a> and choose <b>Get</b>.</li>
+<li><b>Microsoft Store:</b> Open <a href="https://apps.microsoft.com/detail/9PKVB3T4C195">SushBot on the Microsoft Store</a> and choose <b>Get</b>.</li>
 <li><b>Direct installer:</b> Choose <a href="../#download">Download for Windows</a> and open <code>SushBot-setup.exe</code>.</li>
 <li><b>winget:</b> Run either command in PowerShell or Command Prompt:</li>
 </ul>
@@ -97,6 +97,10 @@ ${callout("Check your own rules", "<p>Before you send work or client material to
 <p>One bot can be your Chief of Staff: the one you talk to first. You can make a different bot the chief, or remove the role, from the bot's menu in the sidebar.</p>
 <h2>Conversations</h2>
 <p>Each bot keeps its own conversations. Starting a new one doesn't erase the old ones, and the bot's memory carries across them.</p>
+<h2>Side questions</h2>
+<p>Type <code>/btw</code> and your question in a bot's chat or a room. The bot reads the recent messages and answers beside the chat, and neither the question nor the answer is added to it.</p>
+<h2>Attaching files</h2>
+<p>You can attach files to a message. If the bot's AI can't open files itself, Sushbot includes the text of small text files, including those inside a ZIP. Larger and binary files are left out, and the bot is told why.</p>
 <h2>Archiving</h2>
 <p>Archiving a bot takes it out of the sidebar but keeps every conversation. You can restore it any time from the archived bots.</p>
 <h2>Choosing the model</h2>
@@ -108,6 +112,7 @@ ${callout("Check your own rules", "<p>Before you send work or client material to
 <h2>What triggers an approval</h2>
 <p>New local chats start at <b>Full access</b>, which can run commands and edit files without a prompt. Select <b>Ask for approval</b> in the composer if you want to review these actions. Requests depend on the AI provider and the kind of action.</p>
 <p>Sends through connected apps also follow the bot’s sending policy. Choose <b>Ask every time</b> if you want to review each send. A card can show the recipient and message before you decide.</p>
+<p>A bot with a connected mailbox can move email between folders. It always asks before moving anything to Trash or Junk.</p>
 <h2>Your choices</h2>
 <ul>
 <li><b>Allow once</b>: this action, this time.</li>
@@ -180,6 +185,8 @@ ${callout("Keep secrets out of memory", "<p>Don't tell a bot to remember a passw
 <ul>
 <li>What a bot sends to the AI you chose for it, so the provider can answer. That's governed by the provider's own terms.</li>
 <li>Anything a bot fetches from the web or an app you've allowed it to use.</li>
+<li>If you pair a phone, messages between it and your computer pass through the Sushbot relay. They're encrypted with keys only your phone and computer hold, so the relay can't read them. It keeps what it needs to connect the two and to limit abuse, including a hashed form of your network address.</li>
+<li>The app downloaded from this site checks GitHub for new versions. The Microsoft Store version is updated by the Store.</li>
 </ul>
 <h2>What does not</h2>
 <p>Your memory notes and conversations are not uploaded anywhere by the app itself. The desktop app doesn't report usage to a Sushbot service.</p>
@@ -226,7 +233,9 @@ ${callout("Keep the file private", "<p>A backup contains your conversations. Sto
 <h2>A routine didn't run</h2>
 <p>Routines run while the app is open. Check the routines list: a routine that failed repeatedly, or hit its weekly cap, pauses itself and says why.</p>
 <h2>Windows blocked the installer</h2>
-<p>The direct installer isn't code-signed yet. Choose <b>More info</b>, then <b>Run anyway</b>, or install from the <a href="https://apps.microsoft.com/detail/9PKVB3T4C195">Microsoft Store</a> to avoid that prompt and get automatic updates.</p>
+<p>The direct installer isn't code-signed yet. Choose <b>More info</b>, then <b>Run anyway</b>, or install from the <a href="https://apps.microsoft.com/detail/9PKVB3T4C195">Microsoft Store</a> to avoid that prompt.</p>
+<h2>Updating Sushbot</h2>
+<p>From version 0.2.30, the app downloaded from this site updates itself. It downloads a new release in the background and installs it when you quit, when you're away, or when you choose <b>Restart to update</b>. The Microsoft Store version is updated by the Store.</p>
 <h2>Finding the logs</h2>
 <p>In Settings, open the diagnostics section and choose <b>Open logs folder</b>. Logs stay on your computer.</p>
 <h2>Sharing a problem</h2>
@@ -236,7 +245,7 @@ ${callout("Keep the file private", "<p>A backup contains your conversations. Sto
     lede: "Short answers.",
     body: `
 <h3>Is it free?</h3><p>Yes, to download and run on your computer. The AI you connect has its own cost.</p>
-<h3>Which computers does it run on?</h3><p>Windows 10 or later. A mobile app is in progress and isn't available yet.</p>
+<h3>Which computers does it run on?</h3><p>Windows 10 or later. An <a href="../#android-download">Android app</a> is in beta and connects to the app on your computer.</p>
 <h3>Do I need an account?</h3><p>No.</p>
 <h3>Can a bot act without asking?</h3><p>Only for what you've allowed. See <a href="approvals.html">Approvals</a>.</p>
 <h3>Can bots use different AIs?</h3><p>Yes, one each.</p>
