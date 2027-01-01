@@ -18,6 +18,7 @@ const GROUPS = [
   ] },
   { title: "Your data and help", pages: [
     { slug: "privacy-and-data", title: "Privacy and your data", blurb: "Where everything is kept, and what leaves your computer." },
+    { slug: "terms", title: "Terms of use", blurb: "What you can do with Sushbot, and what it does not promise." },
     { slug: "backups", title: "Backups and moving", blurb: "Export your bots and bring them to another computer." },
     { slug: "troubleshooting", title: "Troubleshooting", blurb: "When something doesn't work." },
     { slug: "questions", title: "Questions", blurb: "Short answers to common questions." },
@@ -185,6 +186,22 @@ ${callout("Keep secrets out of memory", "<p>Don't tell a bot to remember a passw
 <h2>Deleting things</h2>
 <p>Deleting a memory note removes it from what a bot reads. To remove everything, use <b>Start fresh</b> in settings, after exporting a <a href="backups.html">backup</a> if you want one.</p>
 ${callout("Work and client material", "<p>If you're handling client or confidential material, use only AI providers your employer or client has approved.</p>")}`,
+  },
+  "terms": {
+    lede: "The short rules for using Sushbot.",
+    body: `
+<h2>Using the app</h2>
+<p>Sushbot is free for personal, noncommercial use under the <a href="https://polyformproject.org/licenses/noncommercial/1.0.0">PolyForm Noncommercial License 1.0.0</a>. Commercial use needs a separate licence.</p>
+<h2>What your bots do</h2>
+<p>You are responsible for what you ask a bot to do and for what you allow it to do. AI answers can be wrong, so check them before you rely on them.</p>
+<h2>Other services</h2>
+<p>AI providers and connected apps have their own terms and prices. Your use of them is between you and them.</p>
+<h2>Phone pairing</h2>
+<p>The relay that connects your phone to your computer is offered as it is. It may be limited, changed or stopped, and abuse of it may be blocked.</p>
+<h2>No warranty</h2>
+<p>Sushbot is provided as is, without warranty. To the extent the law allows, its author is not liable for loss or damage from using it.</p>
+<h2>Questions</h2>
+<p>Write to <a href="mailto:sushantshikare24@gmail.com">sushantshikare24@gmail.com</a>.</p>`,
   },
   "backups": {
     lede: "Export your bots to a file, and bring them to another computer or back after a reset.",
