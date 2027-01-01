@@ -238,12 +238,13 @@ const shell = ({ title, desc, current, main, root }) => `<!doctype html>
 <title>${title} — Sushbot docs</title>
 <meta name="description" content="${desc}">
 <link rel="icon" href="${root}assets/icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#5b33e0">
 <link rel="stylesheet" href="${root}assets/site.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to the page</a>
 <header class="nav"><div class="wrap">
-  <a class="logo" href="${root}"><img src="${root}assets/icon.svg" alt="" width="28" height="28">sushbot</a>
+  <a class="logo" href="${root}"><img src="${root}assets/icon.svg" alt="" width="34" height="34">Sushbot</a>
   <nav class="links" aria-label="Main">
     <a href="${root}#teammates">Demos</a><a href="${root}docs/" aria-current="page">Docs</a><a href="${root}#faq">FAQ</a>
     <a class="btn sm" href="${root}#download">Download</a>
